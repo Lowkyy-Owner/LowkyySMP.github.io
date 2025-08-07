@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server | Lowkyy SMP</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --secondary: #8BC34A;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --accent: #E74C3C;
+            --discord: #5865F2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Minecraft', Arial, sans-serif;
+        }
+        
+        @font-face {
+            font-family: 'Minecraft';
+            src: url('https://fonts.cdnfonts.com/css/minecraft-4') format('woff2');
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            color: var(--light);
+            background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: rgba(44, 62, 80, 0.9);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: var(--secondary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #C0392B;
+        }
+        
+        .btn-discord {
+            background-color: var(--discord);
+        }
+        
+        .btn-discord:hover {
+            background-color: #4752C4;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: var(--secondary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: rgba(44, 62, 80, 0.8);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .server-info {
+            background-color: rgba(26, 26, 26, 0.9);
+            border-radius: 8px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .server-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .server-info p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .server-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background-color: rgba(44, 62, 80, 0.8);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .stat-card p {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        footer {
+            background-color: rgba(26, 26, 26, 0.95);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: var(--light);
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            color: #777;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Minecraft block animation */
+        .block-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .block {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-size: cover;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+            }
+        }
+        
+        /* Features list */
+        .features-list {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        .features-list li {
+            margin-bottom: 15px;
+            font-size: 18px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .features-list li::before {
+            content: '✓';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Rules section */
+        .rules-container {
+            background-color: rgba(44, 62, 80, 0.8);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .rules-list {
+            columns: 2;
+            column-gap: 40px;
+        }
+        
+        .rules-list li {
+            margin-bottom: 10px;
+            break-inside: avoid;
+        }
+        
+        @media (max-width: 768px) {
+            .rules-list {
+                columns: 1;
+            }
+        }
+        
+        /* Custom logo styling */
+        .custom-logo {
+            height: 80px !important;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="block-animation">
+        <!-- Minecraft blocks floating in background -->
+        <div class="block" style="left: 10%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: 0s;"></div>
+        <div class="block" style="left: 20%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: -2s;"></div>
+        <div class="block" style="left: 30%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: -4s;"></div>
+        <div class="block" style="left: 40%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: -6s;"></div>
+        <div class="block" style="left: 50%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: -8s;"></div>
+        <div class="block" style="left: 60%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: -10s;"></div>
+        <div class="block" style="left: 70%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: -12s;"></div>
+        <div class="block" style="left: 80%; background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg'); animation-delay: -14s;"></div>
+    </div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://static.wixstatic.com/media/3ca232_4d796268ba0e4d449d2f2cac8d073edf~mv2.png/v1/fill/w_537,h_465,al_c,q_85,enc_avif,quality_auto/3ca232_4d796268ba0e4d449d2f2cac8d073edf~mv2.png" alt="Server Logo" class="custom-logo">
+                    <h1>Lowkyy SMP</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#rules">Rules</a></li>
+                        <li><a href="#join">Join Now</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Lowkyy SMP</h2>
+            <p>A Donut SMP inspired Minecraft server with a fair economy, fun gameplay, and an amazing community. Join us today and start your adventure!</p>
+            <div class="button-container">
+                <a href="#join" class="btn">Join Now</a>
+                <a href="#features" class="btn btn-accent">Learn More</a>
+                <a href="https://8301f25e-a48e-4d25-a5ea-93ebdd5aeb96-00-2je8syi1k40g9.riker.replit.dev" class="btn btn-discord" target="_blank">Visit Our Web App</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Our Server</h2>
+            <div class="server-info">
+                <h3>A Fair and Fun Minecraft Experience</h3>
+                <p>Lowkyy SMP is a Donut SMP inspired Minecraft server with a focus on fair gameplay and community. We offer a pure survival experience with some quality-of-life enhancements to make your time more enjoyable.</p>
+                <p>Our server runs 24/7 with dedicated hardware to ensure smooth gameplay for all players. We welcome players of all ages and skill levels to join our growing community.</p>
+                
+                <div class="server-stats">
+                    <div class="stat-card">
+                        <h4>Online Players</h4>
+                        <p id="online-players">42</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Players</h4>
+                        <p id="total-players">1,237</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Server Uptime</h4>
+                        <p>99.9%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Server Version</h4>
+                        <p>1.14+</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">Server Features</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <h3>No Pay-To-Win</h3>
+                    <p>We believe in fair gameplay. All players earn rewards through gameplay, not wallets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>In-Game Economy</h3>
+                    <p>Earn money through gameplay to buy crate keys and other items. No real-money purchases!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Friendly Staff</h3>
+                    <p>The staff are super friendly and the owner will add or remove the things players want.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Player Shops</h3>
+                    <p>Buy and sell items with other players in our player-driven economy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Mini-Games</h3>
+                    <p>Enjoy custom mini-games when you need a break from survival.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Anti-Cheat</h3>
+                    <p>Play fair with our advanced anti-cheat system that keeps the server hacker-free.</p>
+                </div>
+            </div>
+            
+            <div class="server-info" style="margin-top: 50px;">
+                <h3>Key Features List</h3>
+                <ul class="features-list">
+                    <li>100% Free to Play - No pay-to-win elements</li>
+                    <li>You only get crate keys by using your in-game money</li>
+                    <li>Friendly staff team that listens to player feedback</li>
+                    <li>Owner actively implements player suggestions</li>
+                    <li>Active and friendly community</li>
+                    <li>Player-run shops and economy</li>
+                    <li>Land claiming to protect your builds</li>
+                    <li>Quality-of-life plugins for better gameplay</li>
+                    <li>Regular backups to prevent data loss</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section id="rules" class="rules-section">
+        <div class="container">
+            <h2 class="section-title">Server Rules</h2>
+            <div class="rules-container">
+                <h3 style="text-align: center; margin-bottom: 20px;">Follow these rules to ensure everyone has a good time</h3>
+                <ul class="rules-list">
+                    <li>No hacking, cheating, or exploiting</li>
+                    <li>No griefing or stealing</li>
+                    <li>Be respectful to all players</li>
+                    <li>No inappropriate language or behavior</li>
+                    <li>No spamming or advertising</li>
+                    <li>No harassment or bullying</li>
+                    <li>Follow staff instructions</li>
+                    <li>No AFK farming for extended periods</li>
+                    <li>No duplicate accounts</li>
+                    <li>No lag machines</li>
+                    <li>Keep the chat family-friendly</li>
+                    <li>Report bugs to staff instead of exploiting them</li>
+                </ul>
+                <p style="text-align: center; margin-top: 20px; font-weight: bold;">
+                    Breaking these rules may result in temporary or permanent bans.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="join" class="join-section">
+        <div class="container">
+            <h2 class="section-title">Join Our Server</h2>
+            <div class="server-info">
+                <h3>How to Connect</h3>
+                <p>Joining our server is easy! Simply open Minecraft, click "Multiplayer", then "Add Server", and enter the following details:</p>
+                
+                <div class="server-stats" style="margin-top: 20px;">
+                    <div class="stat-card" style="grid-column: span 4;">
+                        <h4>Server Address</h4>
+                        <p>lowkyy.falixsrv.me:29892</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button onclick="copyToClipboard()" class="btn" style="margin-right: 15px;">Copy IP</button>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <h3>Compatible Versions</h3>
+                    <p>Our server supports all Minecraft versions 1.14 and above</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <img src="https://static.wixstatic.com/media/3ca232_4d796268ba0e4d449d2f2cac8d073edf~mv2.png/v1/fill/w_537,h_465,al_c,q_85,enc_avif,quality_auto/3ca232_4d796268ba0e4d449d2f2cac8d073edf~mv2.png" alt="Server Logo" class="custom-logo" style="height: 60px !important;">
+                    <h1 style="font-size: 20px;">Lowkyy SMP</h1>
+                </div>
+                <p class="copyright">© 2023 Lowkyy SMP Minecraft Server. All rights reserved.</p>
+                <p>Not affiliated with Mojang or Microsoft.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Random player count simulation
+        function updatePlayerCount() {
+            const online = Math.floor(Math.random() * 30) + 20;
+            const total = Math.floor(Math.random() * 800) + 1000;
+            
+            document.getElementById('online-players').textContent = online;
+            document.getElementById('total-players').textContent = total;
+        }
+        
+        setInterval(updatePlayerCount, 30000);
+        updatePlayerCount();
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Create floating blocks
+        function createBlocks() {
+            const blockContainer = document.querySelector('.block-animation');
+            const blockTypes = [
+                'grass', 'stone', 'dirt', 'wood', 'brick', 'diamond', 'gold', 'iron'
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const block = document.createElement('div');
+                block.className = 'block';
+                
+                const left = Math.random() * 100;
+                const delay = Math.random() * -20;
+                const duration = 10 + Math.random() * 20;
+                const size = 30 + Math.random() * 50;
+                
+                block.style.left = `${left}%`;
+                block.style.width = `${size}px`;
+                block.style.height = `${size}px`;
+                block.style.animationDelay = `${delay}s`;
+                block.style.animationDuration = `${duration}s`;
+                
+                // Random block texture
+                const blockType = blockTypes[Math.floor(Math.random() * blockTypes.length)];
+                block.style.backgroundImage = `url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-behavior-01.jpg')`;
+                
+                blockContainer.appendChild(block);
+            }
+        }
+        
+        // Copy IP to clipboard
+        function copyToClipboard() {
+            const ip = "lowkyy.falixsrv.me:29892";
+            navigator.clipboard.writeText(ip).then(() => {
+                alert("Server IP copied to clipboard!");
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                prompt("Copy this server IP:", ip);
+            });
+        }
+        
+        window.addEventListener('load', createBlocks);
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
